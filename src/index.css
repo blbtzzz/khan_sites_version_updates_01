@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Khan - Premium E-commerce Builder Design System */
+    /* "We modernize the classic" - Elegant, Minimal, Timeless */
+    /* Colors: #172451 (navy), #F0E7D5 (cream), #D1E7FE (soft blue), #A47B48 (bronze) */
+    
+    --background: 40 42% 92%; /* Warm cream - #F0E7D5 */
+    --foreground: 226 56% 20%; /* Deep navy - #172451 */
+
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 226 56% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 56% 20%;
+
+    --primary: 226 56% 20%; /* Deep navy - #172451 */
+    --primary-foreground: 40 42% 92%;
+
+    --secondary: 211 90% 91%; /* Soft blue - #D1E7FE */
+    --secondary-foreground: 226 56% 20%;
+
+    --muted: 40 30% 88%;
+    --muted-foreground: 226 30% 40%;
+
+    --accent: 33 40% 46%; /* Bronze gold - #A47B48 */
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 55% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 33 40% 46%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 40 25% 82%;
+    --input: 40 25% 88%;
+    --ring: 33 40% 46%;
+
+    --radius: 0.5rem;
+
+    /* Premium Gradients - Subtle & Refined */
+    --gradient-primary: linear-gradient(135deg, hsl(226 56% 20%), hsl(226 50% 15%));
+    --gradient-secondary: linear-gradient(135deg, hsl(211 90% 91%), hsl(211 80% 85%));
+    --gradient-accent: linear-gradient(135deg, hsl(33 40% 46%), hsl(33 45% 38%));
+    --gradient-hero: linear-gradient(180deg, hsl(226 56% 20%), hsl(226 60% 12%));
+
+    /* Khan Brand Accents */
+    --tent-stripe-dark: hsl(226 56% 20%);
+    --tent-stripe-light: hsl(40 42% 92%);
+    --tent-gold: hsl(33 40% 46%);
+    --bazaar-brown: hsl(226 56% 15%);
+
+    /* Refined Shadows - Elegant & Subtle */
+    --shadow-soft: 0 4px 20px hsl(226 56% 20% / 0.05);
+    --shadow-medium: 0 8px 30px hsl(226 56% 20% / 0.08);
+    --shadow-strong: 0 15px 40px hsl(226 56% 20% / 0.12);
+
+    /* Smooth Animations */
+    --animation-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-medium: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar - Deep Navy */
+    --sidebar-background: 226 56% 15%;
+    --sidebar-foreground: 40 42% 92%;
+    --sidebar-primary: 33 40% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 226 50% 22%;
+    --sidebar-accent-foreground: 40 42% 92%;
+    --sidebar-border: 226 45% 25%;
+    --sidebar-ring: 33 40% 46%;
+  }
+
+  .dark {
+    --background: 226 60% 8%;
+    --foreground: 40 50% 95%;
+
+    --card: 226 55% 12%;
+    --card-foreground: 40 50% 95%;
+
+    --popover: 226 55% 12%;
+    --popover-foreground: 40 50% 95%;
+
+    --primary: 40 50% 95%;
+    --primary-foreground: 226 56% 20%;
+
+    --secondary: 226 45% 18%;
+    --secondary-foreground: 40 50% 95%;
+
+    --muted: 226 40% 18%;
+    --muted-foreground: 40 30% 70%;
+
+    --accent: 33 39% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 55% 40%;
+    --destructive-foreground: 40 50% 95%;
+
+    --border: 226 40% 20%;
+    --input: 226 40% 18%;
+    --ring: 33 39% 50%;
+    
+    --sidebar-background: 226 60% 6%;
+    --sidebar-foreground: 40 50% 95%;
+    --sidebar-primary: 33 39% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 226 50% 15%;
+    --sidebar-accent-foreground: 40 50% 95%;
+    --sidebar-border: 226 45% 18%;
+    --sidebar-ring: 33 39% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Classic bazaar tent pattern */
+  .bg-tent-pattern {
+    background: 
+      repeating-linear-gradient(
+        90deg,
+        var(--tent-stripe-dark) 0px,
+        var(--tent-stripe-dark) 40px,
+        var(--tent-stripe-light) 40px,
+        var(--tent-stripe-light) 80px
+      );
+  }
+
+  /* Ornate border pattern */
+  .border-ornate {
+    border-image: repeating-linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0px,
+      hsl(var(--accent)) 10px,
+      transparent 10px,
+      transparent 20px
+    ) 1;
+  }
+
+  /* Lantern glow effect */
+  .lantern-glow {
+    box-shadow: 0 0 30px hsl(38 85% 55% / 0.25), 0 0 60px hsl(38 85% 55% / 0.12);
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Arabic font support */
+  .font-arabic {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
